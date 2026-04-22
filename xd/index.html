@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Camilo me debe 10k 💸</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff00cc, #3333ff);
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* INTRO */
+    .intro {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 9999;
+      cursor: pointer;
+    }
+    .intro h1 {
+      font-size: 2em;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* CONTENIDO */
+    .contenido {
+      display: none;
+      animation: zoomIn 1s ease;
+    }
+    @keyframes zoomIn {
+      from {transform: scale(0.7); opacity:0}
+      to {transform: scale(1); opacity:1}
+    }
+
+    h1.main {
+      font-size: 3em;
+      margin-top: 20px;
+      animation: shake 1s infinite;
+    }
+    @keyframes shake {
+      0%,100%{transform:translateX(0)}
+      25%{transform:translateX(-5px)}
+      75%{transform:translateX(5px)}
+    }
+
+    .meme {
+      background: black;
+      border: 5px solid white;
+      margin: 20px auto;
+      width: 80%;
+      padding: 20px;
+      font-size: 1.5em;
+      text-transform: uppercase;
+      animation: flash 2s infinite;
+    }
+    @keyframes flash {
+      0%,100%{background:black}
+      50%{background:#300}
+    }
+
+    .contador {
+      margin: 20px auto;
+      width: 80%;
+      background: #111;
+      border: 3px dashed red;
+      padding: 15px;
+      font-size: 1.8em;
+    }
+
+    .top5 {
+      margin: 30px auto;
+      width: 80%;
+      background: rgba(0,0,0,0.7);
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    ol { text-align: left; font-size: 1.3em; }
+    li { margin: 10px 0; }
+
+    .btn {
+      margin: 10px;
+      padding: 15px 25px;
+      font-size: 1.1em;
+      background: yellow;
+      color: black;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .btn:hover { background: orange; transform: scale(1.1); }
+
+    /* TEXTO VIRAL */
+    .viral {
+      font-size: 2em;
+      color: red;
+      animation: pop 1s infinite;
+    }
+    @keyframes pop {
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.2)}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INTRO -->
+  <div class="intro" onclick="iniciar()">
+    <h1>🚨 TOCA Y MIRA ESTO 🚨</h1>
+    <p>(esto se va a salir de control 💀)</p>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="contenido" id="contenido">
+
+    <h1 class="main">🚨 ALERTA 🚨</h1>
+
+    <div class="viral">NO ES BAIT 😳</div>
+
+    <div class="meme">
+      CAMILO ME DEBE <span id="deuda">10000</span> PESOS 😡💸<br>
+      Y AÚN NO PAGA...
+    </div>
+
+    <div class="contador">
+      ⏳ DÍAS SIN PAGAR: <span id="dias">0</span> 😭
+    </div>
+
+    <div class="top5">
+      <h2>😂 TOP 5 RAZONES 😂</h2>
+      <ol>
+        <li>Porque 10 mil son 10 mil 😤</li>
+        <li>Camilo dijo "mañana te pago" hace 8 meses 💀</li>
+        <li>Esto ya parece historia sin final 😤</li>
+        <li>La gente necesita saber 🕵️‍♂️</li>
+        <li>El chisme vende 🔥</li>
+      </ol>
+    </div>
+
+    <button class="btn" onclick="exigirPago()">Exigir pago</button>
+    <button class="btn" onclick="subirDeuda()">Subir deuda 💀</button>
+
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="alarma" loop>
+    <source src="alarma.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function iniciar() {
+      document.querySelector('.intro').style.display = 'none';
+      document.getElementById('contenido').style.display = 'block';
+
+      const musica = document.getElementById('musica');
+      const alarma = document.getElementById('alarma');
+
+      musica.volume = 0.3;
+      alarma.volume = 0.2;
+
+      musica.currentTime = 0;
+      alarma.currentTime = 0;
+
+      musica.play();
+      alarma.play();
+
+      musica.addEventListener('timeupdate', () => {
+        if (musica.currentTime >= 60) {
+          musica.currentTime = 30;
+        }
+      });
+    }
+
+    const inicio = new Date();
+    inicio.setMonth(inicio.getMonth() - 8);
+
+    function actualizarDias() {
+      const hoy = new Date();
+      const diff = hoy - inicio;
+      const dias = Math.floor(diff / (1000*60*60*24));
+      document.getElementById('dias').textContent = dias;
+    }
+
+    actualizarDias();
+
+    function exigirPago() {
+      alert('PAGA CAMILO 😡💸');
+    }
+
+    function subirDeuda() {
+      const el = document.getElementById('deuda');
+      let valor = parseInt(el.textContent);
+      valor += 1000;
+      el.textContent = valor;
+    }
+  </script>
+
+</body>
+</html>
